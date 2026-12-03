@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --text: #1b1b1f;
   --muted: #6b6b75;
   --line: #ebebef;
@@ -8,8 +9,10 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
+/* Dark: follows the system unless the visitor picked a theme with the switch. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --text: #e8e8ec;
     --muted: #9a9aa6;
     --line: #2a2a31;
@@ -17,6 +20,15 @@
     --code-bg: #18181c;
     --bg: #111114;
   }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #e8e8ec;
+  --muted: #9a9aa6;
+  --line: #2a2a31;
+  --accent: #b49cff;
+  --code-bg: #18181c;
+  --bg: #111114;
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +45,13 @@ p { margin: 0; }
 h1 { font-size: 1.45rem; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
 .masthead p { color: var(--muted); }
 
-.nav { display: flex; gap: 20px; margin: 22px 0 40px; font-size: 0.95rem; }
+.nav { display: flex; align-items: center; gap: 20px; margin: 22px 0 40px; font-size: 0.95rem; }
+.theme {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer;
+}
+.theme:hover { color: var(--text); }
+.theme:empty { display: none; }
 
 section + section { margin-top: 48px; }
 .flow { margin-top: 14px; color: var(--muted); font: 0.85rem var(--mono); }
