@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>LLM4Secrets: finding leaked secrets in software with large language models</title>
   <meta name="description" content="Research on detecting leaked secrets (API keys, tokens, passwords) in source code and issue reports with large language models. Papers, tools, code and data.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -16,67 +17,43 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="hero">
-    <nav class="nav wrap" aria-label="Main">
-      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28"> LLM4Secrets</a>
-      <ul>
-        <li><a href="#papers">Papers</a></li>
-        <li><a href="#code">Code &amp; data</a></li>
-        <li><a href="https://github.com/LLM4Secrets">GitHub</a></li>
-      </ul>
-    </nav>
-    <div class="hero-body wrap" id="top">
-      <img class="hero-logo" src="assets/logo.svg" alt="LLM4Secrets logo: a key made of tokens" width="132" height="132">
+  <main class="page">
+    <header class="masthead">
+      <img src="assets/logo.svg" alt="" width="44" height="44">
       <div>
         <h1>LLM4Secrets</h1>
-        <p class="tagline">Finding leaked secrets in software with large language models.</p>
-        <p class="hero-links">
-          <a class="btn btn-light" href="#papers">Read the papers</a>
-          <a class="btn btn-ghost" href="https://github.com/LLM4Secrets">github.com/LLM4Secrets</a>
-        </p>
+        <p>Finding leaked secrets in software with large language models.</p>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main">
-    <section class="wrap about" aria-labelledby="about-title">
-      <h2 id="about-title">What we do</h2>
-      <p class="lead">API keys, tokens and passwords leak into source code and issue reports every day. Regex-based scanners find them, but they also flag thousands of strings that only look like secrets. We combine the two: regular expressions find candidate strings, and a language model reads the surrounding context to decide which candidates are real secrets.</p>
+    <nav class="nav" aria-label="Main">
+      <a href="#papers">Papers</a>
+      <a href="#code">Code &amp; data</a>
+      <a href="https://github.com/LLM4Secrets">GitHub</a>
+    </nav>
 
-      <ol class="pipeline" aria-label="Detection pipeline">
-        <li><span class="step">1</span>Code or issue text</li>
-        <li><span class="step">2</span>Regex finds candidate strings</li>
-        <li><span class="step">3</span>An LLM reads the context</li>
-        <li><span class="step">4</span>Secret, or not a secret</li>
-      </ol>
-
-      <ul class="stats">
-        <li><strong>0.985</strong><span>best F1 for secrets in source code, with fine-tuned LLaMA-3.1 8B and Mistral-7B</span></li>
-        <li><strong>94.49%</strong><span>best F1 for secrets in GitHub issue reports, with fine-tuned open-source LLMs</span></li>
-        <li><strong>54,148</strong><span>labelled instances in our issue-report benchmark, 5,881 of them real secrets</span></li>
-      </ul>
+    <section aria-label="About">
+      <p>API keys, tokens and passwords leak into source code and issue reports every day. Regex-based scanners find them, but they also flag thousands of strings that only look like secrets. We combine the two: regular expressions find candidate strings, and a language model reads the surrounding context to decide which candidates are real secrets.</p>
+      <p class="flow">text → regex candidates → LLM → secret / not a secret</p>
     </section>
 
-    <section class="band" id="papers" aria-labelledby="papers-title">
-      <div class="wrap">
-        <h2 id="papers-title">Papers</h2>
-
-        <article class="paper">
-          <p class="venue"><span class="tag">FSE 2026</span> Companion, tool paper</p>
-          <h3>IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports</h3>
+    <section id="papers">
+      <h2>Papers</h2>
+      <ol class="list">
+        <li>
+          <p class="meta">FSE 2026 · Companion, tool paper</p>
+          <p class="title">IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports</p>
           <p class="authors">Md Nafiu Rahman, Sadif Ahmed, Zahin Wahab, Gias Uddin, Rifat Shahriyar</p>
-          <p>A Chrome extension and command-line tool that flag secrets in a GitHub issue while you write it, using regex candidates and a fine-tuned CodeBERT model.</p>
+          <p class="desc">A Chrome extension and command-line tool that flag secrets in a GitHub issue while you write it.</p>
           <p class="links">
             <a href="https://doi.org/10.1145/3803437.3806406">Paper</a>
-            <a href="https://www.youtube.com/watch?v=kvbWA8rr9cU">Video demo</a>
+            <a href="https://www.youtube.com/watch?v=kvbWA8rr9cU">Video</a>
             <a href="https://github.com/disa-lab/IssueGuard">Code</a>
           </p>
           <details>
-            <summary>Cite</summary>
+            <summary>BibTeX</summary>
             <div class="bib">
-              <button type="button" class="copy" aria-label="Copy BibTeX">Copy</button>
+              <button type="button" class="copy">Copy</button>
 <pre><code>@inproceedings{rahman2026issueguard,
   author    = {Rahman, Md Nafiu and Ahmed, Sadif and Wahab, Zahin and Uddin, Gias and Shahriyar, Rifat},
   title     = {{IssueGuard}: Real-Time Secret Leak Prevention Tool for {GitHub} Issue Reports},
@@ -88,23 +65,23 @@
 }</code></pre>
             </div>
           </details>
-        </article>
+        </li>
 
-        <article class="paper">
-          <p class="venue"><span class="tag">MSR 2026</span> Technical paper</p>
-          <h3>Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation</h3>
+        <li>
+          <p class="meta">MSR 2026 · Technical paper</p>
+          <p class="title">Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation</p>
           <p class="authors">Sadif Ahmed, Md Nafiu Rahman, Zahin Wahab, Gias Uddin, Rifat Shahriyar</p>
-          <p>A benchmark of 54,148 instances from GitHub issues, 5,881 of them manually verified secrets. Compares regex and entropy baselines, classical and deep learning, and LLMs; fine-tuned open-source LLMs reach 94.49% F1, and an in-the-wild study on 178 repositories reaches F1 0.82.</p>
+          <p class="desc">A benchmark of 54,148 instances from GitHub issues; fine-tuned open-source LLMs reach 94.49% F1.</p>
           <p class="links">
             <a href="https://doi.org/10.1145/3793302.3793348">Paper</a>
             <a href="https://arxiv.org/abs/2410.23657">arXiv</a>
-            <a href="https://doi.org/10.5281/zenodo.17430335">Data (Zenodo)</a>
+            <a href="https://doi.org/10.5281/zenodo.17430335">Data</a>
             <a href="https://github.com/LLM4Secrets/secrets-in-issues">Code</a>
           </p>
           <details>
-            <summary>Cite</summary>
+            <summary>BibTeX</summary>
             <div class="bib">
-              <button type="button" class="copy" aria-label="Copy BibTeX">Copy</button>
+              <button type="button" class="copy">Copy</button>
 <pre><code>@inproceedings{ahmed2026secretleakdetection,
   author        = {Ahmed, Sadif and Rahman, Md Nafiu and Wahab, Zahin and Uddin, Gias and Shahriyar, Rifat},
   title         = {Secret Leak Detection in Software Issue Reports using {LLMs}: A Comprehensive Evaluation},
@@ -119,23 +96,23 @@
 }</code></pre>
             </div>
           </details>
-        </article>
+        </li>
 
-        <article class="paper">
-          <p class="venue"><span class="tag">ESEM 2025</span> Technical paper</p>
-          <h3>Secret Breach Detection in Source Code with Large Language Models</h3>
+        <li>
+          <p class="meta">ESEM 2025 · Technical paper</p>
+          <p class="title">Secret Breach Detection in Source Code with Large Language Models</p>
           <p class="authors">Md Nafiu Rahman, Sadif Ahmed, Zahin Wahab, S M Sohan, Rifat Shahriyar</p>
-          <p>Regex candidate extraction plus LLM classification on SecretBench data from 818 GitHub repositories. Fine-tuned LLaMA-3.1 8B and Mistral-7B reach F1 scores up to 0.985 and cut the false positives of regex-only scanning.</p>
+          <p class="desc">Evaluated on SecretBench data from 818 repositories; fine-tuned LLaMA-3.1 8B and Mistral-7B reach F1 up to 0.985.</p>
           <p class="links">
             <a href="https://doi.org/10.1109/ESEM64174.2025.00021">Paper</a>
             <a href="https://arxiv.org/abs/2504.18784">arXiv</a>
-            <a href="https://doi.org/10.5281/zenodo.15273217">Package (Zenodo)</a>
+            <a href="https://doi.org/10.5281/zenodo.15273217">Zenodo</a>
             <a href="https://github.com/LLM4Secrets/secrets-in-code">Code</a>
           </p>
           <details>
-            <summary>Cite</summary>
+            <summary>BibTeX</summary>
             <div class="bib">
-              <button type="button" class="copy" aria-label="Copy BibTeX">Copy</button>
+              <button type="button" class="copy">Copy</button>
 <pre><code>@inproceedings{rahman2025secretbreachdetectionsource,
   author        = {Rahman, Md Nafiu and Ahmed, Sadif and Wahab, Zahin and Sohan, S M and Shahriyar, Rifat},
   title         = {Secret Breach Detection in Source Code with Large Language Models},
@@ -149,35 +126,21 @@
 }</code></pre>
             </div>
           </details>
-        </article>
-      </div>
+        </li>
+      </ol>
     </section>
 
-    <section class="wrap" id="code" aria-labelledby="code-title">
-      <h2 id="code-title">Code &amp; data</h2>
-      <ul class="repos">
-        <li>
-          <a href="https://github.com/LLM4Secrets/secrets-in-code"><code>secrets-in-code</code></a>
-          <p>Replication package for the ESEM 2025 paper: SecretBench preprocessing and notebooks for Llama, Mistral, CodeLlama, DeepSeek, Gemma and GPT-4o. The SecretBench data itself comes from its authors.</p>
-        </li>
-        <li>
-          <a href="https://github.com/LLM4Secrets/secrets-in-issues"><code>secrets-in-issues</code></a>
-          <p>Replication package for the MSR 2026 paper: data collection, baselines and LLM training. The dataset is on <a href="https://doi.org/10.5281/zenodo.17430335">Zenodo</a> under CC BY 4.0.</p>
-        </li>
-        <li>
-          <a href="https://github.com/disa-lab/IssueGuard"><code>IssueGuard</code></a>
-          <p>The FSE 2026 tool: Chrome extension, FastAPI service and CLI. Maintained in <a href="https://github.com/disa-lab">disa-lab</a>, with a fork in our organization.</p>
-        </li>
+    <section id="code">
+      <h2>Code &amp; data</h2>
+      <ul class="list repos">
+        <li><a href="https://github.com/LLM4Secrets/secrets-in-code">secrets-in-code</a><span>Replication package, ESEM 2025. SecretBench data comes from its authors.</span></li>
+        <li><a href="https://github.com/LLM4Secrets/secrets-in-issues">secrets-in-issues</a><span>Replication package, MSR 2026. Dataset on <a href="https://doi.org/10.5281/zenodo.17430335">Zenodo</a> (CC BY 4.0).</span></li>
+        <li><a href="https://github.com/disa-lab/IssueGuard">IssueGuard</a><span>Chrome extension, API and CLI, FSE 2026. Maintained in disa-lab.</span></li>
       </ul>
     </section>
-  </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <span><img src="assets/logo.svg" alt="" width="20" height="20"> LLM4Secrets</span>
-      <a href="https://github.com/LLM4Secrets">GitHub</a>
-    </div>
-  </footer>
+    <footer class="footer">LLM4Secrets · <a href="https://github.com/LLM4Secrets">github.com/LLM4Secrets</a></footer>
+  </main>
 
   <script>
     document.querySelectorAll(".copy").forEach(function (btn) {
